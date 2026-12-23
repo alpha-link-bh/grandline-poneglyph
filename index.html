@@ -563,6 +563,28 @@ footer li{margin-bottom:5px;line-height:1.7}
   .td-sub{font-size:11.5px;width:100%}
 }
 @media print{.diag-block{break-inside:avoid}}
+
+/* ── 2026-12-23 추가: 앞장 효율 비교표 (기존 방식 vs 새 보고체계) ── */
+.effcmp{margin:0 0 22px;min-width:0}
+.eff-tbl{font-size:14px}
+.eff-tbl td.k{white-space:normal;font-weight:900;color:var(--navy)}
+.eff-tbl td.eff{font-weight:900;color:var(--green);line-height:1.55}
+.eff-tbl td.eff.info{color:var(--navy)}
+.eff-tbl .cav{display:block;font-size:11.5px;font-weight:700;color:var(--ink3);line-height:1.5;margin-top:2px}
+.eff-note{font-size:11.5px;color:#7c8ca1;margin:7px 0 0;line-height:1.6}
+@media(max-width:700px){
+  .eff-tbl{display:block;border:0;background:transparent;font-size:13px}
+  .eff-tbl colgroup,.eff-tbl thead{display:none}
+  .eff-tbl tbody,.eff-tbl tr,.eff-tbl td{display:block;width:auto}
+  .eff-tbl tr{background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 12px;margin-bottom:8px}
+  .eff-tbl td{border:0;padding:2px 0}
+  .eff-tbl td:before{content:attr(data-l);display:inline-block;min-width:62px;font-size:11px;
+    font-weight:900;color:var(--ink3);letter-spacing:.02em;margin-right:6px}
+  .eff-tbl td.k{font-size:14px;font-weight:900;color:var(--navy);margin-bottom:3px}
+  .eff-tbl td.k:before{content:none}
+  .eff-tbl td.eff{margin-top:4px}
+}
+@media print{.effcmp{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -621,10 +643,64 @@ footer li{margin-bottom:5px;line-height:1.7}
   </div>
 
   <nav class="ex-jump" aria-label="빠른 이동">
+    <a href="#now-eff">효율 비교</a>
     <a href="#now-2">3분 대본</a>
     <a href="#now-diagrams">도식 보기</a>
     <a href="#now-detail">상세 근거 ↓</a>
   </nav>
+
+  <div class="effcmp" id="now-eff">
+    <div class="td-head">
+      <span class="td-k">효율 비교</span>
+      <h2 class="td-t">기존 방식 vs 새 보고체계 — 무엇이 얼마나 달라졌나</h2>
+      <span class="td-sub">실측 6개 항목</span>
+    </div>
+    <div class="tblwrap">
+      <table class="tbl eff-tbl">
+        <colgroup><col style="width:15%"><col style="width:29%"><col style="width:34%"><col style="width:22%"></colgroup>
+        <thead><tr><th>항목</th><th>기존 방식</th><th>새 보고체계</th><th>체감 변화</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="k">불필요 깨움·알림</td>
+            <td data-l="기존 방식">접수 223건 전부 확인</td>
+            <td data-l="새 보고체계"><b>195건</b> 차단 · <b>28건</b>만 깨움</td>
+            <td class="eff" data-l="체감 변화">87.4% 절감</td>
+          </tr>
+          <tr>
+            <td class="k">반복 대화(핑퐁)</td>
+            <td data-l="기존 방식">최대 3시간 50분 지연</td>
+            <td data-l="새 보고체계"><b>5분 상한</b> 자동 차단</td>
+            <td class="eff" data-l="체감 변화">시간 폭주 차단</td>
+          </tr>
+          <tr>
+            <td class="k">반복 고정 문맥</td>
+            <td data-l="기존 방식">18,205자 매 회차 전송</td>
+            <td data-l="새 보고체계">6,116자</td>
+            <td class="eff" data-l="체감 변화">66.4% 절감</td>
+          </tr>
+          <tr>
+            <td class="k">보고 읽는 분량</td>
+            <td data-l="기존 방식">긴 나열·글 번호·영문 혼재</td>
+            <td data-l="새 보고체계">결론 1줄 + 숫자 5줄(T5T) + 막힘 원인/해결</td>
+            <td class="eff" data-l="체감 변화">한눈에 즉시 스캔</td>
+          </tr>
+          <tr>
+            <td class="k">코덱스 검수 대기</td>
+            <td data-l="기존 방식">옛 30분 타이머 고정</td>
+            <td data-l="새 보고체계">디스코드 실시간 훅 <b>약 6초</b><span class="cav">단, 서명 없는 회의실 글은 예외</span></td>
+            <td class="eff" data-l="체감 변화">실시간 전환</td>
+          </tr>
+          <tr>
+            <td class="k">완료 판정 기준</td>
+            <td data-l="기존 방식">말로 “완료” 보고</td>
+            <td data-l="새 보고체계">파일·로그 증빙 없으면 미완료</td>
+            <td class="eff info" data-l="체감 변화">무개입 68.8% · 재작업 26.7% 투명 공개</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="eff-note">수치는 2026-12-17~23 실측 기준(알림 차단 223건 · 핑퐁 16:51~20:41 · 고정 문맥 · 회고 12/22).</p>
+  </div>
 
   <div class="topdiag" id="now-diagrams">
     <div class="diag-block" id="diag-proc">
